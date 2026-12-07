@@ -8,6 +8,19 @@ interface Order {
   urgent: boolean;
 }
 
+function validateOrder(order: Order): string | null {
+  if (order.name.trim() === '') {
+    return "название не должно быть пустым";
+  }
+  if (!Number.isFinite(order.price) || order.price < 0) {
+    return "цена должна быть неотрицательным конечным числом";
+  }
+  if (!Number.isInteger(order.quantity) || order.quantity <= 0) {
+    return "количество должно быть целым числом больше 0";
+  }
+  return null;
+}
+
 function calculateOrder(order: Order) {
   const subtotal = order.price * order.quantity;
   const delivery = order.delivery === "pickup" ? 0 : 300;
@@ -18,6 +31,11 @@ function calculateOrder(order: Order) {
 }
 
 function printOrder(order: Order): void {
+  const error = validateOrder(order);
+  if (error !== null) {
+    console.log(`Ошибка заказа «${order.name}»: ${error}`);
+    return;
+  }
   const { subtotal, delivery, urgency, total } = calculateOrder(order);
 
   console.log(
