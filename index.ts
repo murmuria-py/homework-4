@@ -59,5 +59,23 @@ const order2: Order = {
   urgent: true,
 };
 
+const order3: Order = {
+  name: "Значок",
+  price: 150,
+  quantity: 0,
+  delivery: "pickup",
+  urgent: false,
+};
+
+const order4: Order = {
+  name: "Плакат",
+  price: -100,
+  quantity: 1,
+  delivery: "courier",
+  urgent: false,
+};
+
 printOrder(order1);
 printOrder(order2);
+printOrder(order3);
+printOrder(order4);
