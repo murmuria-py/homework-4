@@ -24,3 +24,22 @@ function printOrder(order: Order): void {
     `${order.name} | подытог: ${subtotal} | доставка: ${delivery} | срочность: ${urgency} | итого: ${total}`
   );
 }
+
+const order1: Order = {
+  name: "Набор стикеров",
+  price: 250,
+  quantity: 4,
+  delivery: "pickup",
+  urgent: false,
+};
+
+const order2: Order = {
+  name: "Футболка",
+  price: 1200,
+  quantity: 2,
+  delivery: "courier",
+  urgent: true,
+};
+
+printOrder(order1);
+printOrder(order2);
